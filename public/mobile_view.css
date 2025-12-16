@@ -1,0 +1,419 @@
+/**
+ * SecureChat - Mobile-Specific Styles
+ * Enhanced mobile experience with touch-friendly interface
+ */
+
+/* Mobile-specific overrides */
+@media screen and (max-width: 768px) {
+  
+  /* Body adjustments for mobile */
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Chat container mobile optimizations */
+  .chat-container {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    position: relative;
+  }
+
+  /* Header mobile adjustments */
+  .chat-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-left h1 {
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-right {
+    flex-shrink: 0;
+  }
+
+  /* Status indicators mobile */
+  .status {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .encryption-status {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  /* Link section mobile */
+  .link-section {
+    padding: 12px 16px;
+  }
+
+  .link-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .link-input-group input {
+    padding: 14px 16px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .copy-button {
+    padding: 14px 24px;
+    font-size: 16px;
+    width: 100%;
+  }
+
+  /* Messages container mobile */
+  .messages-container {
+    padding: 12px 16px;
+    gap: 12px;
+    padding-bottom: 120px; /* Space for fixed input area */
+  }
+
+  /* Messages mobile optimizations */
+  .message {
+    max-width: 90%;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .message-content {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .message-time {
+    font-size: 10px;
+  }
+
+  /* Input area mobile - Fixed to bottom */
+  .input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    background: var(--background-card);
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .input-container {
+    gap: 8px;
+    align-items: flex-end;
+    max-width: 100%;
+  }
+
+  .input-container textarea {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 16px; /* Prevent zoom on iOS */
+    border-radius: 24px;
+    min-height: 48px; /* Touch-friendly minimum */
+    max-height: 120px;
+    resize: none;
+    border: 1px solid var(--border-color);
+    background: var(--background-light);
+  }
+
+  /* Attach button - circular design */
+  #attach-button {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-size: 18px;
+  }
+
+  #attach-button:hover {
+    background: var(--secondary-color);
+    transform: scale(1.05);
+  }
+
+  /* Send button - circular design */
+  .send-button {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+  }
+
+  .send-button span {
+    display: none; /* Hide text on mobile, show only icon */
+  }
+
+  .send-button:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+  }
+
+  /* Encryption note mobile */
+  .encryption-note {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  /* Typing indicator mobile */
+  .typing-indicator {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  /* Welcome page mobile adjustments */
+  .container {
+    padding: 16px;
+  }
+
+  .welcome-card {
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .logo h1 {
+    font-size: 28px;
+  }
+
+  .logo .lock-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .feature-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .create-button {
+    padding: 16px 30px;
+    font-size: 17px;
+    min-height: 52px; /* Touch-friendly */
+  }
+
+  /* Mobile-specific utilities */
+  .mobile-only {
+    display: block !important;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Prevent text selection on UI elements */
+  .chat-header,
+  .send-button,
+  .copy-button,
+  .create-button {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Improve touch scrolling */
+  .messages-container {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar on mobile for cleaner look */
+  .messages-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe area adjustments for notched devices */
+  .chat-container {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .input-area {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    padding-left: calc(16px + env(safe-area-inset-left));
+    padding-right: calc(16px + env(safe-area-inset-right));
+  }
+
+  /* Typing indicator positioning */
+  .typing-indicator {
+    padding: 8px 16px;
+    font-size: 12px;
+    margin-bottom: 80px; /* Space above fixed input */
+  }
+}
+
+/* Landscape mobile adjustments */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .chat-header {
+    padding: 8px 16px;
+  }
+
+  .header-left h1 {
+    font-size: 16px;
+  }
+
+  .messages-container {
+    padding: 8px 16px;
+    padding-bottom: 80px; /* Reduced space in landscape */
+  }
+
+  .input-area {
+    padding: 8px 16px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .input-container textarea {
+    min-height: 40px; /* Smaller in landscape */
+  }
+
+  #attach-button,
+  .send-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* Very small screens (older phones) */
+@media screen and (max-width: 480px) {
+  .message {
+    max-width: 95%;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .input-container textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .input-area {
+    padding: 10px 12px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  #attach-button,
+  .send-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* Additional mobile optimizations */
+@media screen and (max-width: 768px) {
+  
+  /* Handle virtual keyboard appearance */
+  .input-container textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.2);
+  }
+
+  /* Smooth transitions for button interactions */
+  #attach-button,
+  .send-button {
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure input area stays visible above keyboard */
+  .input-area {
+    /* Use viewport units that account for keyboard */
+    bottom: env(keyboard-inset-height, 0px);
+  }
+
+  /* Prevent body scroll when keyboard is open */
+  body.keyboard-open {
+    position: fixed;
+    width: 100%;
+  }
+
+  /* Better visual feedback for touch */
+  #attach-button:active,
+  .send-button:active {
+    transform: scale(0.95);
+  }
+
+  /* Ensure messages don't get hidden behind input */
+  .messages-container {
+    scroll-padding-bottom: 100px;
+  }
+
+  /* Handle link section positioning with fixed input */
+  .link-section {
+    margin-bottom: 0;
+  }
+
+  /* Adjust encryption note positioning */
+  .encryption-note {
+    position: absolute;
+    bottom: 60px;
+    left: 16px;
+    right: 16px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin: 0;
+  }
+}
+
+/* iOS specific adjustments */
+@supports (-webkit-touch-callout: none) {
+  @media screen and (max-width: 768px) {
+    .input-area {
+      /* Better iOS keyboard handling */
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    
+    .input-container textarea {
+      /* Prevent iOS zoom */
+      font-size: 16px;
+      -webkit-appearance: none;
+      border-radius: 24px;
+    }
+  }
+}
